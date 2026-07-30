@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://api.counterapi.dev">
+<link rel="dns-prefetch" href="https://api.counterapi.dev">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0b0f">
+<meta name="description" content="Free AI background remover — remove image backgrounds instantly in your browser. No upload, no signup. Download as transparent PNG. 100% private, powered by AI.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://jimmywithfiona.com/background-remover/">
+<meta name="keywords" content="background remover, remove background, transparent background, image background remover, free bg remover, AI background removal">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Background Remover">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="AI Background Remover — Free Online | Remove Image Background">
+<meta property="og:description" content="Remove image backgrounds instantly with AI. Free, no upload, no signup. Download as transparent PNG. 100% private.">
+<meta property="og:url" content="https://jimmywithfiona.com/background-remover/">
+<meta property="og:image" content="https://jimmywithfiona.com/background-remover/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Background Remover — Free Online">
+<meta name="twitter:description" content="Remove image backgrounds instantly with AI. Free, no upload, 100% private.">
+<meta name="twitter:image" content="https://jimmywithfiona.com/background-remover/og.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1840337371416691" crossorigin="anonymous"></script>
+<title>AI Background Remover — Free Online | Remove Image Background</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AI Background Remover","url":"https://jimmywithfiona.com/background-remover/","description":"Free AI background remover. Remove image backgrounds instantly in your browser. No upload, no signup.","applicationCategory":"DesignApplication","operatingSystem":"Any (Web Browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the background remover free?","acceptedAnswer":{"@type":"Answer","text":"Yes, completely free. No signup, no download, no watermark. All processing happens in your browser."}},{"@type":"Question","name":"Are my images uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All AI processing happens locally in your browser using WebAssembly. Your images never leave your device."}},{"@type":"Question","name":"What image formats are supported?","acceptedAnswer":{"@type":"Answer","text":"You can upload JPG, PNG, and WebP images. The result is downloaded as a transparent PNG."}},{"@type":"Question","name":"How does the AI background removal work?","acceptedAnswer":{"@type":"Answer","text":"The tool uses a neural network model that runs in your browser via WebAssembly. It identifies the foreground subject and removes the background automatically."}},{"@type":"Question","name":"Can I change the background color?","acceptedAnswer":{"@type":"Answer","text":"Yes, you can choose a transparent background, solid color, or custom color for the result."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jimmywithfiona.com/"},{"@type":"ListItem","position":2,"name":"Background Remover","item":"https://jimmywithfiona.com/background-remover/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"AI Background Remover","url":"https://jimmywithfiona.com/background-remover/","isPartOf":{"@type":"WebSite","name":"Background Remover","url":"https://jimmywithfiona.com/background-remover/"}}
+</script>
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="/background-remover/">✂️ Background Remover</a>
+    <div class="nav-links">
+        <a href="/background-remover/" class="active">Remove</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+        <a href="/">🏠 Home</a>
+    </div>
+</nav>
+<main>
+<!-- AdSense Ad Unit -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-1840337371416691"
+     data-ad-slot="5549785669"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+    <h1>AI Background Remover ✂️</h1>
+    <p class="subtitle">Remove image backgrounds instantly — free, private, no upload. Download as transparent PNG.</p>
+
+    <div class="status-banner" id="statusBanner">
+        <strong>⏳ Loading AI model...</strong> First load downloads ~40MB model (cached for future use). Please wait.
+    </div>
+
+    <div class="upload-area" id="uploadArea">
+        <span class="label-tag">Upload Image</span>
+        <div class="icon">🖼️</div>
+        <div class="text">Upload an image</div>
+        <div class="hint">JPG, PNG, WebP — person, product, animal, anything</div>
+        <input type="file" id="fileInput" accept="image/*" style="display:none">
+    </div>
+
+    <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="controls" id="controls">
+        <div class="control-group">
+            <label>Background</label>
+            <div class="bg-picker" id="bgPicker">
+                <div class="bg-swatch active" data-bg="transparent" style="background:repeating-conic-gradient(#333 0% 25%,#222 0% 50%) 50% / 10px 10px;" title="Transparent"></div>
+                <div class="bg-swatch" data-bg="#ffffff" style="background:#ffffff;" title="White"></div>
+                <div class="bg-swatch" data-bg="#000000" style="background:#000000;" title="Black"></div>
+                <div class="bg-swatch" data-bg="#ff0000" style="background:#ff0000;" title="Red"></div>
+                <div class="bg-swatch" data-bg="#0066ff" style="background:#0066ff;" title="Blue"></div>
+                <div class="bg-swatch" data-bg="#00cc44" style="background:#00cc44;" title="Green"></div>
+                <div class="bg-swatch" data-bg="#ffcc00" style="background:#ffcc00;" title="Yellow"></div>
+                <div class="bg-swatch" data-bg="#ff00aa" style="background:#ff00aa;" title="Pink"></div>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn" onclick="removeBackground()" id="removeBtn" disabled>✂️ Remove Background</button>
+            <button class="btn btn-success" onclick="downloadResult()" id="dlBtn" style="display:none;">📥 Download PNG</button>
+            <button class="btn btn-secondary" onclick="resetAll()">🗑️ Reset</button>
+        </div>
+    </div>
+
+    <div class="preview-wrap" id="previewWrap" style="display:none;">
+        <div class="preview-card">
+            <div class="label">Original</div>
+            <div class="img-wrap"><img id="originalImg" alt="Original image"></div>
+        </div>
+        <div class="preview-card">
+            <div class="label">Result</div>
+            <div class="img-wrap" id="resultWrap"><img id="resultImg" alt="Background removed"></div>
+        </div>
+    </div>
+
+    <div class="stats-footer">👁️ Views <strong id="pv">-</strong><span class="stat-divider">|</span>👤 Visitors <strong id="uv">-</strong></div>
+
+    <div class="seo-section">
+        <h2>Free AI Background Remover</h2>
+        <p>Remove backgrounds from images instantly with our free AI-powered background remover. Upload any photo — portraits, products, animals — and the AI automatically detects the subject and removes the background in seconds. Download the result as a transparent PNG. No signup, no upload, no watermark. All processing happens in your browser.</p>
+        <h2>How It Works</h2>
+        <p>The tool uses a neural network model that runs entirely in your browser via WebAssembly. When you upload an image, the AI model analyzes it pixel by pixel, identifies the foreground subject (person, product, animal), and creates a precise mask to separate it from the background. The result is a clean, transparent PNG with the subject perfectly cut out.</p>
+        <h2>Use Cases</h2>
+        <ul>
+            <li><strong>E-commerce</strong> — Create product photos with clean backgrounds for online stores</li>
+            <li><strong>Profile pictures</strong> — Remove background for professional headshots</li>
+            <li><strong>Design</strong> — Extract subjects for compositing, collages, or graphic design</li>
+            <li><strong>Social media</strong> — Create stickers, memes, or custom profile pictures</li>
+            <li><strong>Presentations</strong> — Remove distracting backgrounds from images for slides</li>
+            <li><strong>Photo editing</strong> — Replace backgrounds with custom colors or scenes</li>
+        </ul>
+        <h2>Background Options</h2>
+        <p>After removing the background, you can choose to keep it transparent (PNG with alpha channel), or fill it with a solid color — white, black, red, blue, green, yellow, or pink. This is useful for product photos that need a white background for marketplaces like Amazon or eBay.</p>
+        <h2>Privacy First</h2>
+        <p>Your images are 100% private. All AI processing happens locally in your browser using WebAssembly. No image data is ever uploaded to any server. The AI model is downloaded once (~40MB) and cached by your browser for instant use on subsequent visits.</p>
+        <h2>Tips for Best Results</h2>
+        <ul>
+            <li>Use images with clear subjects and good lighting</li>
+            <li>Photos with distinct foreground/background separation work best</li>
+            <li>Higher resolution images produce sharper cutouts</li>
+            <li>For product photos, use a plain background for cleaner results</li>
+            <li>Portraits with hair detail work great — the AI handles fine edges</li>
+        </ul>
+        <h2>Frequently Asked Questions</h2>
+        <p><strong>Is it free?</strong> — Yes, completely free with no limits.</p>
+        <p><strong>Are images uploaded?</strong> — No, all processing is local in your browser.</p>
+        <p><strong>What formats?</strong> — Upload JPG/PNG/WebP, download as transparent PNG.</p>
+        <p><strong>Can I change background color?</strong> — Yes, choose transparent or solid color.</p>
+    </div>
+</main>
+<footer>
+    <p><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a> · <a href="/">Home</a></p>
+    <p style="margin-top:0.4rem;">AI Background Remover © 2026 · Free online background removal</p>
+    <div style="margin-top:0.6rem;font-size:0.72rem;opacity:0.6;">More: <a href="/image-resizer/">Image Resizer</a> · <a href="/face-swap/">Face Swap</a> · <a href="/ai-avatar-generator/">AI Avatar</a> · <a href="/pixel-art/">Pixel Art</a></div>
+</footer>
+<script src="js/counter.js" defer></script>
+<script type="module">
+import { removeBackground } from "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm";
+
+let modelReady = true;
+let sourceBlob = null;
+let resultBlob = null;
+let currentBg = "transparent";
+
+const banner = document.getElementById("statusBanner");
+banner.innerHTML = "<strong class='check'>✅ AI model ready!</strong> Upload an image to begin.";
+banner.style.borderLeftColor = "var(--green)";
+
+// Upload handling
+const uploadArea = document.getElementById("uploadArea");
+const fileInput = document.getElementById("fileInput");
+
+uploadArea.addEventListener("click", () => fileInput.click());
+uploadArea.addEventListener("dragover", e => { e.preventDefault(); uploadArea.classList.add("dragover"); });
+uploadArea.addEventListener("dragleave", () => uploadArea.classList.remove("dragover"));
+uploadArea.addEventListener("drop", e => {
+    e.preventDefault();
+    uploadArea.classList.remove("dragover");
+    if (e.dataTransfer.files[0]) handleImage(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener("change", e => { if (e.target.files[0]) handleImage(e.target.files[0]); });
+
+function handleImage(file) {
+    if (!file.type.startsWith("image/")) { alert("Please select an image file."); return; }
+    sourceBlob = file;
+    const reader = new FileReader();
+    reader.onload = e => {
+        uploadArea.innerHTML = '<span class="label-tag">Click to change</span>';
+        const preview = document.createElement("img");
+        preview.src = e.target.result;
+        uploadArea.appendChild(preview);
+
+        document.getElementById("originalImg").src = e.target.result;
+        document.getElementById("previewWrap").style.display = "grid";
+        document.getElementById("controls").classList.add("show");
+        document.getElementById("removeBtn").disabled = false;
+    };
+    reader.readAsDataURL(file);
+}
+
+// Background picker
+document.querySelectorAll(".bg-swatch").forEach(sw => {
+    sw.addEventListener("click", () => {
+        document.querySelectorAll(".bg-swatch").forEach(s => s.classList.remove("active"));
+        sw.classList.add("active");
+        currentBg = sw.dataset.bg;
+        applyBackground();
+    });
+});
+
+// Make removeBackground accessible globally
+window.removeBackground = async function() {
+    if (!sourceBlob) return;
+    const btn = document.getElementById("removeBtn");
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>Removing...';
+    document.getElementById("progressBar").classList.add("show");
+    document.getElementById("progressFill").style.width = "20%";
+
+    try {
+        const blob = await removeBackground(sourceBlob, {
+            progress: (key, current, total) => {
+                const pct = Math.round((current / total) * 100);
+                document.getElementById("progressFill").style.width = (20 + pct * 0.6) + "%";
+            }
+        });
+
+        resultBlob = blob;
+        document.getElementById("progressFill").style.width = "90%";
+        await applyBackground();
+        document.getElementById("progressFill").style.width = "100%";
+
+        document.getElementById("dlBtn").style.display = "inline-flex";
+        document.getElementById("previewWrap").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {
+        console.error("Background removal error:", e);
+        alert("Background removal failed: " + e.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = "✂️ Remove Background";
+        setTimeout(() => document.getElementById("progressBar").classList.remove("show"), 1000);
+    }
+};
+
+async function applyBackground() {
+    if (!resultBlob) return;
+    const img = document.getElementById("resultImg");
+    const resultWrap = document.getElementById("resultWrap");
+
+    if (currentBg === "transparent") {
+        img.src = URL.createObjectURL(resultBlob);
+        resultWrap.classList.add("checkerboard");
+    } else {
+        // Composite onto colored background
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        const tmpImg = new Image();
+        tmpImg.onload = () => {
+            canvas.width = tmpImg.width;
+            canvas.height = tmpImg.height;
+            ctx.fillStyle = currentBg;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(tmpImg, 0, 0);
+            img.src = canvas.toDataURL("image/png");
+        };
+        tmpImg.src = URL.createObjectURL(resultBlob);
+        resultWrap.classList.remove("checkerboard");
+    }
+    img.style.display = "block";
+}
+
+window.downloadResult = function() {
+    if (!resultBlob) return;
+    const link = document.createElement("a");
+    link.download = "no-background.png";
+    if (currentBg === "transparent") {
+        link.href = URL.createObjectURL(resultBlob);
+    } else {
+        // For colored background, use the composited image
+        const img = document.getElementById("resultImg");
+        link.href = img.src;
+    }
+    link.click();
+};
+
+window.resetAll = function() {
+    sourceBlob = null;
+    resultBlob = null;
+    document.getElementById("controls").classList.remove("show");
+    document.getElementById("previewWrap").style.display = "none";
+    document.getElementById("dlBtn").style.display = "none";
+    uploadArea.innerHTML = '<div class="icon">🖼️</div><div class="text">Upload an image</div><div class="hint">JPG, PNG, WebP — person, product, animal, anything</div>';
+    fileInput.value = "";
+};
+</script>
+</body>
+</html>
