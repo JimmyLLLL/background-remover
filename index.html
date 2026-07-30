@@ -157,10 +157,15 @@
     <div style="margin-top:0.6rem;font-size:0.72rem;opacity:0.6;">More: <a href="/image-resizer/">Image Resizer</a> · <a href="/face-swap/">Face Swap</a> · <a href="/ai-avatar-generator/">AI Avatar</a> · <a href="/pixel-art/">Pixel Art</a></div>
 </footer>
 <script src="js/counter.js" defer></script>
+<script>
+// Placeholder - real function injected by module script below
+window.removeBackground = function() { alert("AI model is still loading, please wait a moment and try again."); };
+window.downloadResult = function() {};
+window.resetAll = function() {};
+</script>
 <script type="module">
-import { removeBackground } from "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm";
+import { removeBackground as imglyRemove } from "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm";
 
-let modelReady = true;
 let sourceBlob = null;
 let resultBlob = null;
 let currentBg = "transparent";
@@ -211,25 +216,33 @@ document.querySelectorAll(".bg-swatch").forEach(sw => {
     });
 });
 
-// Make removeBackground accessible globally
+// Override placeholder with real function
 window.removeBackground = async function() {
     if (!sourceBlob) return;
     const btn = document.getElementById("removeBtn");
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span>Removing...';
+    btn.innerHTML = '<span class="spinner"></span>Removing background...';
     document.getElementById("progressBar").classList.add("show");
-    document.getElementById("progressFill").style.width = "20%";
+    document.getElementById("progressFill").style.width = "5%";
+
+    // Hide previous result
+    document.getElementById("resultImg").style.display = "none";
 
     try {
-        const blob = await removeBackground(sourceBlob, {
+        const blob = await imglyRemove(sourceBlob, {
             progress: (key, current, total) => {
-                const pct = Math.round((current / total) * 100);
-                document.getElementById("progressFill").style.width = (20 + pct * 0.6) + "%";
+                const pct = total > 0 ? Math.round((current / total) * 100) : 0;
+                document.getElementById("progressFill").style.width = (5 + pct * 0.85) + "%";
+                // Update button text to show what's happening
+                if (key && key.includes("fetch")) {
+                    btn.innerHTML = '<span class="spinner"></span>Downloading AI model... ' + pct + '%';
+                }
             }
         });
 
         resultBlob = blob;
-        document.getElementById("progressFill").style.width = "90%";
+        document.getElementById("progressFill").style.width = "95%";
+        btn.innerHTML = '<span class="spinner"></span>Processing...';
         await applyBackground();
         document.getElementById("progressFill").style.width = "100%";
 
@@ -237,11 +250,11 @@ window.removeBackground = async function() {
         document.getElementById("previewWrap").scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (e) {
         console.error("Background removal error:", e);
-        alert("Background removal failed: " + e.message);
+        alert("Background removal failed: " + (e.message || "Unknown error") + "\n\nIf this is your first visit, the AI model may still be downloading. Please wait and try again.");
     } finally {
         btn.disabled = false;
         btn.innerHTML = "✂️ Remove Background";
-        setTimeout(() => document.getElementById("progressBar").classList.remove("show"), 1000);
+        setTimeout(() => document.getElementById("progressBar").classList.remove("show"), 1500);
     }
 };
 
@@ -258,15 +271,16 @@ async function applyBackground() {
         const canvas = document.createElement("canvas");
         const ctx = canvas.getContext("2d");
         const tmpImg = new Image();
-        tmpImg.onload = () => {
-            canvas.width = tmpImg.width;
-            canvas.height = tmpImg.height;
-            ctx.fillStyle = currentBg;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(tmpImg, 0, 0);
-            img.src = canvas.toDataURL("image/png");
-        };
-        tmpImg.src = URL.createObjectURL(resultBlob);
+        await new Promise((resolve) => {
+            tmpImg.onload = resolve;
+            tmpImg.src = URL.createObjectURL(resultBlob);
+        });
+        canvas.width = tmpImg.width;
+        canvas.height = tmpImg.height;
+        ctx.fillStyle = currentBg;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(tmpImg, 0, 0);
+        img.src = canvas.toDataURL("image/png");
         resultWrap.classList.remove("checkerboard");
     }
     img.style.display = "block";
@@ -279,7 +293,6 @@ window.downloadResult = function() {
     if (currentBg === "transparent") {
         link.href = URL.createObjectURL(resultBlob);
     } else {
-        // For colored background, use the composited image
         const img = document.getElementById("resultImg");
         link.href = img.src;
     }
