@@ -175,7 +175,7 @@ gtag('config','G-XXXXXXXXXX');
 <script src="js/counter.js" defer></script>
 <script>
 // Placeholder - real function injected by module script below
-window.removeBackground = function() { alert("AI model is still loading, please wait a moment and try again."); };
+window.removeBackground = function() { var _zh=(navigator.language||'').toLowerCase().startsWith('zh'); alert(_zh?"AI 模型仍在加载中，请稍候再试。":"AI model is still loading, please wait a moment and try again."); };
 window.downloadResult = function() {};
 window.resetAll = function() {};
 </script>
@@ -185,10 +185,55 @@ import { removeBackground as imglyRemove } from "https://esm.sh/@imgly/backgroun
 let sourceBlob = null;
 let resultBlob = null;
 let currentBg = "transparent";
+let modelPreloaded = false;
+let preloadBlob = null;
 
 const banner = document.getElementById("statusBanner");
-banner.innerHTML = "<strong class='check'>✅ AI model ready!</strong> Upload an image to begin.";
-banner.style.borderLeftColor = "var(--green)";
+var _initZH = (navigator.language||'').toLowerCase().startsWith('zh');
+const removeBtn = document.getElementById("removeBtn");
+
+// 预加载 AI 模型（用一个小图片触发模型下载）
+async function preloadModel() {
+    if (modelPreloaded) return;
+    banner.innerHTML = _initZH
+        ? "<strong>⏳ 正在下载 AI 模型（约 40MB，首次加载较慢，之后会缓存）...</strong>"
+        : "<strong>⏳ Downloading AI model (~40MB, first load is slow, cached for future)...</strong>";
+    banner.style.borderLeftColor = "var(--accent)";
+    removeBtn.disabled = true;
+
+    try {
+        // 用 1x1 图片触发模型下载
+        const tinyCanvas = document.createElement("canvas");
+        tinyCanvas.width = 1; tinyCanvas.height = 1;
+        const tinyBlob = await new Promise(r => tinyCanvas.toBlob(r));
+        preloadBlob = await imglyRemove(tinyBlob, {
+            model: "small",
+            progress: (key, current, total) => {
+                const pct = total > 0 ? Math.round((current / total) * 100) : 0;
+                if (key && key.includes("fetch")) {
+                    banner.innerHTML = _initZH
+                        ? "<strong>⏳ 下载 AI 模型... " + pct + "%</strong>"
+                        : "<strong>⏳ Downloading AI model... " + pct + "%</strong>";
+                }
+            }
+        });
+        modelPreloaded = true;
+        banner.innerHTML = _initZH
+            ? "<strong class='check'>✅ AI 模型已就绪！</strong> 上传图片开始使用。"
+            : "<strong class='check'>✅ AI model ready!</strong> Upload an image to begin.";
+        banner.style.borderLeftColor = "var(--green)";
+        removeBtn.disabled = false;
+    } catch (e) {
+        console.error("Model preload error:", e);
+        banner.innerHTML = _initZH
+            ? "<strong class='cross'>❌ 模型加载失败，请刷新页面重试。</strong>"
+            : "<strong class='cross'>❌ Model failed to load. Please refresh and try again.</strong>";
+        banner.style.borderLeftColor = "var(--red)";
+    }
+}
+
+// 页面加载后立即预加载模型
+preloadModel();
 
 // Upload handling
 const uploadArea = document.getElementById("uploadArea");
@@ -235,23 +280,35 @@ document.querySelectorAll(".bg-swatch").forEach(sw => {
 // Override placeholder with real function
 window.removeBackground = async function() {
     if (!sourceBlob) return;
+    var _zh = (navigator.language||'').toLowerCase().startsWith('zh');
     const btn = document.getElementById("removeBtn");
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span>Removing background...';
     document.getElementById("progressBar").classList.add("show");
     document.getElementById("progressFill").style.width = "5%";
 
     // Hide previous result
     document.getElementById("resultImg").style.display = "none";
 
+    // 如果模型还在下载，等待
+    if (!modelPreloaded) {
+        btn.innerHTML = '<span class="spinner"></span>' + (_zh?'正在下载 AI 模型，请稍候...':'Downloading AI model, please wait...');
+        // 等待预加载完成
+        while (!modelPreloaded) { await new Promise(r => setTimeout(r, 500)); }
+    }
+
+    btn.innerHTML = '<span class="spinner"></span>' + (_zh?'正在去除背景...':'Removing background...');
+
     try {
         const blob = await imglyRemove(sourceBlob, {
+            model: "small",
             progress: (key, current, total) => {
                 const pct = total > 0 ? Math.round((current / total) * 100) : 0;
                 document.getElementById("progressFill").style.width = (5 + pct * 0.85) + "%";
-                // Update button text to show what's happening
+                var isZH=(navigator.language||'').toLowerCase().startsWith('zh');
                 if (key && key.includes("fetch")) {
-                    btn.innerHTML = '<span class="spinner"></span>Downloading AI model... ' + pct + '%';
+                    btn.innerHTML = '<span class="spinner"></span>' + (isZH?'下载 AI 模型... ':'Downloading AI model... ') + pct + '%';
+                } else {
+                    btn.innerHTML = '<span class="spinner"></span>' + (isZH?'正在去除背景...':'Removing background...');
                 }
             }
         });
@@ -266,10 +323,12 @@ window.removeBackground = async function() {
         document.getElementById("previewWrap").scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (e) {
         console.error("Background removal error:", e);
-        alert("Background removal failed: " + (e.message || "Unknown error") + "\n\nIf this is your first visit, the AI model may still be downloading. Please wait and try again.");
+        var _eZH=(navigator.language||'').toLowerCase().startsWith('zh');
+        alert(_eZH?("背景去除失败：" + (e.message || "未知错误") + "\n\n如果是首次访问，AI 模型可能仍在下载中。请等待后重试。"):("Background removal failed: " + (e.message || "Unknown error") + "\n\nIf this is your first visit, the AI model may still be downloading. Please wait and try again."));
     } finally {
         btn.disabled = false;
-        btn.innerHTML = "✂️ Remove Background";
+        var _fZH=(navigator.language||'').toLowerCase().startsWith('zh');
+        btn.innerHTML = _fZH?"✂️ 去除背景":"✂️ Remove Background";
         setTimeout(() => document.getElementById("progressBar").classList.remove("show"), 1500);
     }
 };
