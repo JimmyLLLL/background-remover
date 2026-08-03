@@ -30,5 +30,35 @@
 </main>
 <footer><p>© 2026 AI Background Remover · <a href="/">Home</a></p></footer>
 <script src="js/counter.js" defer></script>
+<!-- I18N-FULL -->
+<script>
+(function(){
+var lang=(navigator.language||navigator.userLanguage||'en').toLowerCase();
+if(!lang.startsWith('zh'))return;
+var ZH={"✂️ Background Remover":"✂️ 背景移除器","Remove":"移除","About":"关于","Privacy":"隐私","Contact":"联系","🏠 Home":"🏠 首页","Privacy Policy":"隐私政策","Last updated: July 30, 2026":"最后更新：2026 年 7 月 30 日","Your images are 100% private.":"您的图像 100% 隐私安全。","All AI processing happens locally in your browser using WebAssembly. No image data is ever uploaded to any server.":"所有 AI 处理均使用 WebAssembly 在您的浏览器本地完成。图像数据绝不会上传到任何服务器。","1. Image Data":"1. 图像数据","All processing happens entirely within your browser session. The image data never leaves your device.":"所有处理完全在您的浏览器会话中完成。图像数据绝不会离开您的设备。","2. AI Model Loading":"2. AI 模型加载","The AI model (~40MB) is loaded from a CDN (jsDelivr) on first visit and cached by your browser. This is a one-time download.":"AI 模型（约 40MB）在首次访问时从 CDN（jsDelivr）加载，并由您的浏览器缓存。这是一次性下载。","3. Third-Party Services":"3. 第三方服务","GitHub Pages — hosting (static files only)":"GitHub Pages — 托管（仅静态文件）","Google AdSense — may show ads":"Google AdSense — 可能展示广告","Counter API — anonymous view counting":"计数器 API — 匿名浏览量统计","4. Contact":"4. 联系方式","Questions? Visit our":"有疑问？请访问我们的","contact page":"联系页面","👁️ Views":"👁️ 浏览量","👤 Visitors":"👤 访客数","© 2026 AI Background Remover ·":"© 2026 AI 背景移除器 ·","Home":"首页"};
+function walk(node){
+if(node.nodeType===3){
+var t=node.textContent,k=t.trim();
+if(k&&ZH[k]){node.textContent=t.replace(k,ZH[k])}
+}else if(node.nodeType===1&&node.tagName!=='SCRIPT'&&node.tagName!=='STYLE'&&node.tagName!=='NOSCRIPT'){
+if(node.childNodes.length>1){
+var full=node.textContent.trim();
+if(ZH[full]){node.textContent=ZH[full];return}
+}
+for(var i=0;i<node.childNodes.length;i++){walk(node.childNodes[i])}
+}
+}
+walk(document.body);
+document.documentElement.lang='zh-CN';
+var mo=new MutationObserver(function(muts){
+muts.forEach(function(m){
+if(m.type==='childList'){m.addedNodes.forEach(function(n){walk(n)})}
+else if(m.type==='characterData'){walk(m.target)}
+});
+});
+mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<!-- /I18N-FULL -->
 </body>
 </html>

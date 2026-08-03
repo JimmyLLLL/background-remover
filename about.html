@@ -30,5 +30,35 @@
 </main>
 <footer><p>© 2026 AI Background Remover · <a href="/">Home</a></p></footer>
 <script src="js/counter.js" defer></script>
+<!-- I18N-FULL -->
+<script>
+(function(){
+var lang=(navigator.language||navigator.userLanguage||'en').toLowerCase();
+if(!lang.startsWith('zh'))return;
+var ZH={"✂️ Background Remover":"✂️ 背景移除器","Remove":"移除","About":"关于","Privacy":"隐私","Contact":"联系","🏠 Home":"🏠 首页","About AI Background Remover":"关于 AI 背景移除器","Free AI background remover — remove image backgrounds instantly in your browser. No upload, no signup. All AI processing happens locally in your browser using WebAssembly — no signup, no upload, no data collection.":"免费的 AI 背景移除器 — 在浏览器中即时移除图像背景。无需上传，无需注册。所有 AI 处理均使用 WebAssembly 在您的浏览器本地完成 — 无需注册，无需上传，不收集数据。","How It Works":"工作原理","The tool uses a neural network model (@imgly/background-removal) that runs in your browser via WebAssembly. It identifies the foreground subject and removes the background automatically.":"该工具使用神经网络模型（@imgly/background-removal），通过 WebAssembly 在您的浏览器中运行。它会识别前景主体并自动移除背景。","Features":"功能特点","One-click background removal":"一键移除背景","Transparent PNG or solid color background":"透明 PNG 或纯色背景","8 background color options":"8 种背景颜色选项","100% client-side — no server upload":"100% 客户端处理 — 无需上传到服务器","AI model cached for instant reuse":"AI 模型已缓存，可即时复用","Remove Background →":"移除背景 →","👁️ Views":"👁️ 浏览量","👤 Visitors":"👤 访客数","© 2026 AI Background Remover ·":"© 2026 AI 背景移除器 ·","Home":"首页"};
+function walk(node){
+if(node.nodeType===3){
+var t=node.textContent,k=t.trim();
+if(k&&ZH[k]){node.textContent=t.replace(k,ZH[k])}
+}else if(node.nodeType===1&&node.tagName!=='SCRIPT'&&node.tagName!=='STYLE'&&node.tagName!=='NOSCRIPT'){
+if(node.childNodes.length>1){
+var full=node.textContent.trim();
+if(ZH[full]){node.textContent=ZH[full];return}
+}
+for(var i=0;i<node.childNodes.length;i++){walk(node.childNodes[i])}
+}
+}
+walk(document.body);
+document.documentElement.lang='zh-CN';
+var mo=new MutationObserver(function(muts){
+muts.forEach(function(m){
+if(m.type==='childList'){m.addedNodes.forEach(function(n){walk(n)})}
+else if(m.type==='characterData'){walk(m.target)}
+});
+});
+mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<!-- /I18N-FULL -->
 </body>
 </html>
